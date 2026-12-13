@@ -12,7 +12,6 @@ pub type NodeIndex = u32;
 const NULL_NODE: NodeIndex = u32::MAX;
 
 #[derive(Debug, Clone)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 pub struct Node<K, V> {
     lft: NodeIndex,
     rgt: NodeIndex,
@@ -55,7 +54,6 @@ impl<'a, K, V> From<&'a mut Node<K, V>> for (&'a K, &'a mut V) {
 }
 
 #[derive(Debug, Clone)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 pub struct Tree<K, V> {
     root: NodeIndex,
     nodes: Vec<Node<K, V>>,

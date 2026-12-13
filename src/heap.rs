@@ -29,7 +29,6 @@ impl<T> Iterator for IntoIter<T> {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 struct Item<T>(T, u64);
 
 impl<T> PartialOrd for Item<T>
@@ -87,7 +86,6 @@ where
 /// assert_eq!(heap.pop(), None);
 /// ```
 #[derive(Debug, Clone)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 pub struct SplayHeap<T> {
     tree: tree_core::Tree<Item<T>, ()>,
     seq: u64,

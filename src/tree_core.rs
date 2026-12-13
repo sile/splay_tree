@@ -1,12 +1,12 @@
 //! In-place top-down splay tree implementation
 use crate::iter;
-use std::borrow::Borrow;
-use std::cmp;
-use std::cmp::Ordering;
-use std::hash;
-use std::mem;
-use std::slice;
-use std::vec::Vec;
+use crate::std::borrow::Borrow;
+use crate::std::cmp;
+use crate::std::cmp::Ordering;
+use crate::std::hash;
+use crate::std::mem;
+use crate::std::slice;
+use crate::std::vec::Vec;
 
 pub type NodeIndex = u32;
 const NULL_NODE: NodeIndex = u32::MAX;
@@ -333,7 +333,7 @@ where
     where
         F: Fn(&K) -> Ordering,
     {
-        use std::mem::replace;
+        use crate::std::mem::replace;
         let mut lft_root_idx = NULL_NODE;
         let mut rgt_root_idx = NULL_NODE;
         let mut curr_mut = unsafe { self.aliasable_node_mut(curr_idx) };

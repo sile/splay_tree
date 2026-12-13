@@ -1,8 +1,8 @@
 //! A map based on a splay tree.
 use crate::iter;
+use crate::std::borrow::Borrow;
+use crate::std::mem;
 use crate::tree_core;
-use std::borrow::Borrow;
-use std::mem;
 
 /// A map based on a splay tree.
 ///
@@ -691,7 +691,7 @@ where
         SplayMap::new()
     }
 }
-impl<K, V> std::iter::FromIterator<(K, V)> for SplayMap<K, V>
+impl<K, V> crate::std::iter::FromIterator<(K, V)> for SplayMap<K, V>
 where
     K: Ord,
 {

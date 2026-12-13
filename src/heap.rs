@@ -1,7 +1,7 @@
 //! A priority queue implemented with a splay tree.
 use crate::iter;
+use crate::std::cmp;
 use crate::tree_core;
-use std::cmp;
 
 /// `SplayHeap` iterator.
 pub struct Iter<'a, T: 'a> {
@@ -257,7 +257,7 @@ where
         SplayHeap::new()
     }
 }
-impl<T> std::iter::FromIterator<T> for SplayHeap<T>
+impl<T> crate::std::iter::FromIterator<T> for SplayHeap<T>
 where
     T: Ord,
 {

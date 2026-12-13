@@ -73,3 +73,15 @@ the check to CI is what keeps the fix from regressing, and it belongs with this
 fix rather than after it.
 
 ## Outcome
+
+Fixed in #15.
+
+`src/lib.rs` now has a single `crate::std` module that maps onto the real `std`
+with the feature on, and onto `alloc`/`core` with it off; the other modules
+refer to `crate::std::xxx` rather than `std::xxx`, so the shim actually applies.
+The stale `feature(alloc)` attribute, the `alloc::*` glob and the unused
+`fmt`/`u32` re-exports are gone.
+
+CI runs `cargo check`, `cargo test` and `cargo clippy` with
+`--no-default-features`, on the same stable/beta/nightly matrix as the default
+feature, so the configuration cannot silently rot again.

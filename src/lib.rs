@@ -1,16 +1,21 @@
 //! Splay tree based data structures
 #![cfg_attr(not(feature = "std"), no_std)]
-#![cfg_attr(not(feature = "std"), feature(alloc))]
 #![warn(missing_docs)]
 
 #[cfg(not(feature = "std"))]
-#[macro_use]
-pub extern crate alloc;
+extern crate alloc;
 
-#[cfg(not(feature = "std"))]
+// The modules below refer to `crate::std::xxx` so that they work with and
+// without the `std` feature: with `std` this is the real prelude, without it
+// the paths are mapped onto `alloc` and `core`.
 mod std {
-    pub use alloc::*;
-    pub use core::{borrow, cmp, fmt, hash, iter, mem, ops, slice, u32};
+    #[cfg(feature = "std")]
+    pub use std::*;
+
+    #[cfg(not(feature = "std"))]
+    pub use alloc::vec;
+    #[cfg(not(feature = "std"))]
+    pub use core::{borrow, cmp, hash, iter, mem, ops, slice};
 }
 
 pub mod heap;

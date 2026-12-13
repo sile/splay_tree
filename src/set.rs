@@ -1,11 +1,11 @@
 //! A set based on splay tree.
 use crate::iter;
+use crate::std::borrow::Borrow;
+use crate::std::cmp;
+use crate::std::iter::Peekable;
+use crate::std::ops;
 use crate::tree_core;
 use crate::vec_like;
-use std::borrow::Borrow;
-use std::cmp;
-use std::iter::Peekable;
-use std::ops;
 
 /// A set based on splay tree.
 ///
@@ -794,7 +794,7 @@ where
         SplaySet::new()
     }
 }
-impl<T> std::iter::FromIterator<T> for SplaySet<T>
+impl<T> crate::std::iter::FromIterator<T> for SplaySet<T>
 where
     T: Ord,
 {

@@ -1,6 +1,6 @@
+use crate::std::borrow::Borrow;
+use crate::std::slice;
 use crate::tree_core;
-use std::borrow::Borrow;
-use std::slice;
 
 #[derive(Debug, Clone)]
 pub struct VecLike<'a, K: 'a, V: 'a> {

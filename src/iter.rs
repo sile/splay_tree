@@ -1,8 +1,8 @@
 //! Iterators for splay tree
+use crate::std::mem;
+use crate::std::vec::Vec;
 use crate::tree_core::Node;
 use crate::tree_core::NodeIndex;
-use std::mem;
-use std::vec::Vec;
 
 pub type MaybeNodeIndex = Option<NodeIndex>;
 

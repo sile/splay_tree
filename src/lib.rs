@@ -3,10 +3,6 @@
 #![cfg_attr(not(feature = "std"), feature(alloc))]
 #![warn(missing_docs)]
 
-#[cfg(feature = "serde")]
-#[macro_use]
-extern crate serde;
-
 #[cfg(not(feature = "std"))]
 #[macro_use]
 pub extern crate alloc;
